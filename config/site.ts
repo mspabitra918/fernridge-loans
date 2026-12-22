@@ -8,6 +8,7 @@ export const site = {
   phone: "(800) 555-0199",
   phoneHref: "tel:+18005550199",
   hours: "Monday – Friday, 8 AM – 8 PM EST",
+  saturdayHours: "Saturday, 9 AM – 2 PM EST",
   address: "1200 Market Street, Suite 400, Denver, CO 80202",
   applyHref: "/apply",
   trackHref: "/track-loan",

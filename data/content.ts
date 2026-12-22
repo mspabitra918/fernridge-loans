@@ -212,3 +212,107 @@ export const milestones = [
   { year: "2023", text: "Expanded service to borrowers nationwide." },
   { year: "2025", text: "Surpassed $45M+ in loans funded." },
 ];
+
+export type FaqItem = { question: string; answer: string };
+export type FaqCategory = { id: string; title: string; items: FaqItem[] };
+
+export const faqCategories: FaqCategory[] = [
+  {
+    id: "applying",
+    title: "Applying",
+    items: [
+      homeFaqs[0],
+      homeFaqs[1],
+      homeFaqs[2],
+    ],
+  },
+  {
+    id: "verification",
+    title: "Verification",
+    items: [
+      homeFaqs[3],
+      {
+        question: "Is my information secure?",
+        answer:
+          "Yes. Your data is protected with 256-bit encryption in transit and at rest, and access is limited to the staff and service providers who need it to process your application. We never sell your personal information.",
+      },
+    ],
+  },
+  {
+    id: "funding",
+    title: "Funding",
+    items: [
+      {
+        question: "How fast will I receive my funds?",
+        answer:
+          "Once you sign your loan agreement, funds are typically deposited to your checking account within 24 to 48 hours. Some applications need extra verification, and bank processing times can vary.",
+      },
+      {
+        question: "How much can I borrow?",
+        answer:
+          "Loans range from $2,000 to $35,000. The amount you're offered depends on your income, existing obligations, credit history, and the state you live in.",
+      },
+    ],
+  },
+  {
+    id: "repayment",
+    title: "Repayment",
+    items: [
+      {
+        question: "Are there prepayment penalties?",
+        answer:
+          "No. You can pay off your loan early at any time without penalty, which may reduce the total interest you pay.",
+      },
+      {
+        question: "How do I make payments?",
+        answer:
+          "Payments are automatically debited from your checking account on your due date each month. You can also make a one-time or extra payment by contacting our support team.",
+      },
+      {
+        question: "What happens if I miss a payment?",
+        answer:
+          "Contact us as soon as you can. A late fee may apply if a payment is more than 15 days past due, as permitted by state law, and missed payments may be reported to credit bureaus. We'll work with you on options where possible.",
+      },
+    ],
+  },
+];
+
+export const contactTopics = [
+  "General question",
+  "My application",
+  "Payments & billing",
+  "Rates & fees",
+  "Technical issue",
+  "Other",
+] as const;
+
+export type ApplicationStage = { id: string; title: string; description: string };
+
+/** Ordered processing stages shown on the tracking page. */
+export const applicationStages: ApplicationStage[] = [
+  {
+    id: "received",
+    title: "Application received",
+    description: "We have your loan and personal details and have started our review.",
+  },
+  {
+    id: "verification",
+    title: "Banking verification",
+    description: "We're confirming your identity, income, and checking account.",
+  },
+  {
+    id: "underwriting",
+    title: "Underwriting review",
+    description: "An underwriter reviews your file and may schedule a short specialist call.",
+  },
+  {
+    id: "approved",
+    title: "Approved, ready to sign",
+    description: "Your offer is ready. Review your terms and sign your agreement digitally.",
+  },
+  {
+    id: "funded",
+    title: "Funds sent",
+    description: "Your funds are on their way to your checking account, typically within 24–48 hours.",
+  },
+];
